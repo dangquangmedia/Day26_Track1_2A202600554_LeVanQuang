@@ -42,11 +42,3 @@
 
 **Y tế, Mobility và Media/social** cần bar cao nhất. Y tế/mobility vì rủi ro physical harm; media/social vì rủi ro scale, manipulation và social harm.
 
-## Ghi chú để nhóm cập nhật
-
-Sau khi cả bàn share case thật, nên cập nhật lại:
-
-- Ngành nào có case có số liệu mạnh nhất?
-- Failure mode nào lặp lại nhiều nhất?
-- Layer lỗi có thực sự bắt đầu từ model hay từ UX/safety/grounding?
-- Có ngành nào cần chuyển risk profile từ High lên Critical không?

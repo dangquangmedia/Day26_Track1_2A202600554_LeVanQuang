@@ -19,7 +19,7 @@
 ## Cấu trúc repo
 
 ```text
-Day24-Track1-MaHV-HoVaTen/
+Day24-Track1-2A202600554-LeVanQuang/
 ├── README.md
 ├── 01-industry-risk-snapshot.md
 ├── 02-case-01-meta-rohingya.md
@@ -34,8 +34,3 @@ Day24-Track1-MaHV-HoVaTen/
 
 AI trong media/social có rủi ro lớn vì lỗi không chỉ dừng ở một câu trả lời sai. Khi hệ thống được đặt trong nền tảng có hàng triệu người dùng, lỗi có thể lan rộng thành misinformation, hate speech, political bias, manipulation hoặc social harm. Pattern chung của các case là: hệ thống tối ưu tương tác nhanh, thiếu guardrail đủ mạnh, thiếu human review ở moment nhạy cảm, và UX làm nội dung AI trông có vẻ đáng tin. Vì vậy, ngành này cần bar “được ship” cao, đặc biệt với chủ đề chính trị, xung đột xã hội, bạo lực, nhóm yếu thế và thông tin công cộng.
 
-## Cách dùng file này
-
-- Thay `MaHV-HoVaTen` bằng mã học viên và họ tên thật trước khi nộp.
-- Kiểm tra lại link nguồn trong `sources.md` trước khi submit.
-- Không đưa API key, token, credential hoặc dữ liệu cá nhân nhạy cảm vào repo.
