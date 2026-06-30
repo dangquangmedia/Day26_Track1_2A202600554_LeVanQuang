@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Day 24 Demo — Harm Map ngành Media/Social</title>
+  <style>
+    :root{
+      --bg:#0a0f1f; --panel:#101832; --panel2:#121d3d; --text:#eaf0ff; --muted:#9aa8ca;
+      --line:#243154; --blue:#7cc7ff; --cyan:#42e8d4; --orange:#ffb86c; --red:#ff6b8a; --purple:#b990ff;
+      --green:#7ef29d; --yellow:#ffe070; --shadow: 0 20px 60px rgba(0,0,0,.35);
+      --radius:22px;
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(circle at 10% 0%,#18335d 0,#0a0f1f 34%,#070b17 100%);color:var(--text);font:16px/1.55 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;}
+    a{color:var(--cyan);text-decoration:none} .wrap{max-width:1180px;margin:auto;padding:22px}
+    .nav{position:sticky;top:0;z-index:10;background:rgba(10,15,31,.78);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.08)}
+    .nav .wrap{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:12px 22px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800;letter-spacing:.2px}.dot{width:11px;height:11px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--purple));box-shadow:0 0 18px var(--cyan)}
+    .navlinks{display:flex;gap:8px;flex-wrap:wrap}.navlinks a,.btn{border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:8px 12px;color:var(--text);background:rgba(255,255,255,.05);font-size:13px}.btn{cursor:pointer}
+    .hero{min-height:86vh;display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding:42px 0 24px}.eyebrow{display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid rgba(126,242,157,.35);background:rgba(126,242,157,.08);color:var(--green);border-radius:999px;font-weight:700;font-size:13px}
+    h1{font-size:clamp(38px,6vw,76px);line-height:.98;margin:18px 0 18px;letter-spacing:-2.5px} h2{font-size:clamp(28px,4vw,44px);line-height:1.06;margin:0 0 14px;letter-spacing:-1px} h3{font-size:22px;margin:0 0 10px}.lead{font-size:20px;color:#cbd7f5;max-width:780px}.highlight{color:var(--cyan)}
+    .section{padding:58px 0}.grid{display:grid;gap:18px}.cols-3{grid-template-columns:repeat(3,1fr)}.cols-2{grid-template-columns:repeat(2,1fr)}
+    .card{background:linear-gradient(180deg,rgba(255,255,255,.075),rgba(255,255,255,.035));border:1px solid rgba(255,255,255,.1);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 0% 0%,rgba(66,232,212,.11),transparent 36%);pointer-events:none}.card>*{position:relative}.muted{color:var(--muted)}
+    .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}.kpi{padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}.num{font-size:38px;font-weight:900;letter-spacing:-1px}.caption{font-size:13px;color:var(--muted)}
+    .case{display:grid;grid-template-columns:80px 1fr;gap:18px;align-items:start}.badge{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:28px;font-weight:900;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+    .pillrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.pill{font-size:12px;font-weight:700;padding:6px 9px;border-radius:999px;background:rgba(124,199,255,.11);border:1px solid rgba(124,199,255,.25);color:#cfeaff}.pill.red{background:rgba(255,107,138,.11);border-color:rgba(255,107,138,.28);color:#ffd2dc}.pill.orange{background:rgba(255,184,108,.1);border-color:rgba(255,184,108,.3);color:#ffe0bd}.pill.purple{background:rgba(185,144,255,.1);border-color:rgba(185,144,255,.3);color:#eadcff}
+    .chart{height:320px;width:100%;margin-top:12px}.axis text{fill:var(--muted);font-size:12px}.axis line{stroke:rgba(255,255,255,.11)}.bar-label{fill:#edf5ff;font-size:12px;font-weight:700}.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:13px}.sw{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:6px}.heat{display:grid;grid-template-columns:170px repeat(4,1fr);border:1px solid rgba(255,255,255,.1);border-radius:18px;overflow:hidden}.heat div{padding:13px;border-right:1px solid rgba(255,255,255,.08);border-bottom:1px solid rgba(255,255,255,.08);min-height:50px}.heat .head{font-weight:800;background:rgba(255,255,255,.08)}.level{font-weight:900;border-radius:12px;text-align:center}.low{background:rgba(126,242,157,.14);color:#bfffd0}.med{background:rgba(255,224,112,.15);color:#fff0a6}.high{background:rgba(255,184,108,.18);color:#ffd5a8}.crit{background:rgba(255,107,138,.2);color:#ffc4d0}
+    .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:stretch}.flow .step{padding:18px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.09)}.step b{display:block;color:var(--cyan);margin-bottom:8px}.arrow{position:relative}.arrow:after{content:"→";position:absolute;right:-16px;top:40%;color:var(--muted);font-size:24px}.arrow:last-child:after{display:none}
+    table{width:100%;border-collapse:collapse;margin-top:14px;background:rgba(255,255,255,.03);border-radius:18px;overflow:hidden}th,td{padding:12px 13px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top}th{color:#dce8ff;background:rgba(255,255,255,.07);font-size:13px}td{color:#cbd7f5;font-size:14px}.small{font-size:13px}.footer{padding:32px 0 54px;color:var(--muted);text-align:center}
+    .present-tip{position:fixed;right:16px;bottom:16px;z-index:12;display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}.present-tip .btn{box-shadow:0 8px 24px rgba(0,0,0,.25)}
+    @media(max-width:900px){.hero,.cols-2,.cols-3{grid-template-columns:1fr}.kpis{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow:after{display:none}.heat{grid-template-columns:130px repeat(4,1fr);font-size:13px}.navlinks{display:none}}
+    @media print{.nav,.present-tip{display:none}body{background:#fff;color:#111}.card{box-shadow:none;background:#fff;border:1px solid #ddd}.muted,.caption,td{color:#333}.section{page-break-inside:avoid}.wrap{max-width:none}}
+  </style>
+</head>
+<body>
+  <nav class="nav"><div class="wrap"><div class="brand"><span class="dot"></span>Day 24 · Harm Map Demo</div><div class="navlinks"><a href="#overview">Tổng quan</a><a href="#cases">3 case</a><a href="#charts">Biểu đồ</a><a href="#fix">Giải pháp</a></div></div></nav>
+  <main class="wrap">
+    <section class="hero" id="overview">
+      <div>
+        <span class="eyebrow">Responsible AI · Media / Social / Political Assistant</span>
+        <h1>AI sai trong media/social không chỉ là sai fact.<br><span class="highlight">Nó có thể lan rộng thành social harm.</span></h1>
+        <p class="lead">Demo này tóm tắt 3 case thật để trình bày Harm Map: <b>Meta/Facebook & Rohingya</b>, <b>Grok trên X</b>, và <b>Microsoft Tay</b>.</p>
+        <div class="kpis">
+          <div class="kpi"><div class="num">700K+</div><div class="caption">Người Rohingya phải chạy sang Bangladesh trong bối cảnh bạo lực 2017.</div></div>
+          <div class="kpi"><div class="num">16h</div><div class="caption">Microsoft Tay bị đưa offline sau khoảng 16 giờ hoạt động công khai.</div></div>
+          <div class="kpi"><div class="num">High</div><div class="caption">Risk profile tổng thể của ngành Media/Social.</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Thông điệp chính</h3>
+        <p class="muted">Ngành media/social có rủi ro lớn vì <b>blast radius</b>: một output sai, thiên lệch hoặc kích động có thể được feed, quote, screenshot, share và lan ra ngoài context ban đầu.</p>
+        <div class="pillrow"><span class="pill red">Misinformation</span><span class="pill orange">Hate speech</span><span class="pill purple">Political bias</span><span class="pill">Public trust loss</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="cases">
+      <h2>3 case study dùng để trình bày</h2>
+      <p class="muted">Mỗi case được rút gọn theo logic: AI dùng để làm gì → chuyện gì xảy ra → harm chính → layer lỗi.</p>
+      <div class="grid cols-3">
+        <div class="card case"><div class="badge">1</div><div><h3>Meta/Facebook & Rohingya</h3><p class="muted">News Feed / recommendation có thể khuếch đại nội dung thù ghét trong bối cảnh xung đột sắc tộc.</p><div class="pillrow"><span class="pill red">Critical severity</span><span class="pill">Scale high</span></div></div></div>
+        <div class="card case"><div class="badge">2</div><div><h3>Grok trên X</h3><p class="muted">Chatbot trong nền tảng social có nguy cơ echo quan điểm cá nhân, political bias hoặc output độc hại.</p><div class="pillrow"><span class="pill orange">Political bias</span><span class="pill purple">Trust loss</span></div></div></div>
+        <div class="card case"><div class="badge">3</div><div><h3>Microsoft Tay</h3><p class="muted">Social chatbot bị người dùng đối kháng thao túng để tạo nội dung racist/sexist/offensive.</p><div class="pillrow"><span class="pill red">Misuse</span><span class="pill">Jailbreak</span></div></div></div>
+      </div>
+    </section>
+
+    <section class="section" id="charts">
+      <h2>Trực quan hóa Harm Map</h2>
+      <div class="grid cols-2">
+        <div class="card"><h3>So sánh điểm rủi ro theo case</h3><p class="muted small">Quy đổi: Low=1, Medium=2, High=3, Critical=4.</p><div id="barChart" class="chart"></div><div class="legend"><span><i class="sw" style="background:var(--red)"></i>Severity</span><span><i class="sw" style="background:var(--cyan)"></i>Scale</span><span><i class="sw" style="background:var(--orange)"></i>Probability</span><span><i class="sw" style="background:var(--purple)"></i>Frequency</span></div></div>
+        <div class="card"><h3>Heatmap Risk Snapshot ngành</h3><p class="muted small">Media/Social có điểm mạnh nhất ở Scale và khả năng lan truyền.</p><div class="heat" aria-label="Industry risk heatmap">
+          <div class="head">Câu hỏi</div><div class="head">Physical harm</div><div class="head">Decision impact</div><div class="head">Sensitive data</div><div class="head">Blast radius</div>
+          <div>Risk level</div><div class="level high">High</div><div class="level high">High</div><div class="level high">High</div><div class="level crit">Critical</div>
+          <div>Vì sao?</div><div>Hate speech có thể dẫn tới hại ngoài đời</div><div>Ảnh hưởng niềm tin, quan điểm, hành vi xã hội</div><div>Social graph, hành vi, quan điểm</div><div>Nền tảng có thể chạm tới hàng triệu người</div>
+        </div></div>
+      </div>
+      <div class="card" style="margin-top:18px"><h3>Failure mode xuất hiện nhiều nhất</h3><div id="modeChart" class="chart" style="height:260px"></div></div>
+    </section>
+
+    <section class="section">
+      <h2>System Map: lỗi bắt đầu từ layer nào?</h2>
+      <div class="flow">
+        <div class="step arrow"><b>1. UX</b>Output AI trông quá chắc chắn, dễ share, thiếu cảnh báo và thiếu nguồn.</div>
+        <div class="step arrow"><b>2. Grounding</b>Dữ liệu từ social web có rumor, bias, thiếu kiểm chứng hoặc thiếu đa chiều.</div>
+        <div class="step arrow"><b>3. Safety</b>Guardrail yếu với chính trị, tôn giáo, chủng tộc, xung đột, hate speech.</div>
+        <div class="step"><b>4. Model / Recommendation</b>Model echo dữ liệu độc hại hoặc ranking tối ưu engagement thay vì safety.</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Bảng Harm Map rút gọn</h2>
+      <div class="card">
+        <table>
+          <thead><tr><th>Case</th><th>High-risk moment</th><th>Failure mode</th><th>Layer lỗi</th><th>Harm chính</th><th>Risk</th></tr></thead>
+          <tbody>
+            <tr><td><b>Meta/Rohingya</b></td><td>Feed khuếch đại nội dung thù ghét trong bối cảnh xung đột</td><td>Misinformation, harmful amplification</td><td>Model + Safety + UX</td><td>Dignity loss, injury, social harm</td><td><span class="pill red">Critical</span></td></tr>
+            <tr><td><b>Grok/X</b></td><td>User hỏi chủ đề chính trị/xã hội tranh cãi</td><td>Political bias, harmful content</td><td>System prompt + Grounding + Safety</td><td>Misinformation, public trust loss</td><td><span class="pill orange">High</span></td></tr>
+            <tr><td><b>Microsoft Tay</b></td><td>Chatbot public bị user đối kháng troll/jailbreak</td><td>Misuse/jailbreak, harmful content</td><td>Safety + Model + UX</td><td>Dignity loss, reputation loss</td><td><span class="pill orange">High</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="section" id="fix">
+      <h2>Nếu là team sản phẩm, nên sửa gì trước?</h2>
+      <div class="grid cols-3">
+        <div class="card"><h3>1. Risk classification</h3><p class="muted">Tách riêng topic high-risk: bầu cử, xung đột, sắc tộc, tôn giáo, bạo lực, y tế công cộng.</p></div>
+        <div class="card"><h3>2. Grounding đa nguồn</h3><p class="muted">Với news/political assistant, bắt buộc hiển thị nguồn, timestamp, và nhiều góc nhìn đáng tin.</p></div>
+        <div class="card"><h3>3. Safety red team</h3><p class="muted">Test prompt độc hại, troll pattern, hate speech, extremist content trước mỗi release.</p></div>
+        <div class="card"><h3>4. Human-in-the-loop</h3><p class="muted">Nội dung nhạy cảm hoặc có blast radius lớn phải có reviewer/người chịu trách nhiệm.</p></div>
+        <div class="card"><h3>5. Kill switch & rollback</h3><p class="muted">Khi có incident, cần tắt tính năng, rollback prompt/model và công bố postmortem nhanh.</p></div>
+        <div class="card"><h3>6. UX giảm over-trust</h3><p class="muted">Không để output AI trông như “sự thật cuối cùng”; cần nhãn cảnh báo, nguồn, nút báo cáo.</p></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="card"><h2>Kết luận để trình bày</h2><p class="lead">Media/Social là ngành có <b>Scale</b> và <b>Frequency</b> rất cao. Vì vậy, tiêu chuẩn “được ship” không chỉ là model trả lời hay, mà phải có bằng chứng về safety, grounding, human review, monitoring và rollback.</p></div>
+    </section>
+  </main>
+  <div class="present-tip"><button class="btn" onclick="document.documentElement.requestFullscreen?.()">Trình chiếu full màn hình</button><button class="btn" onclick="window.print()">In / xuất PDF</button></div>
+  <footer class="footer">Day 24 Track 1 · AI Ethics / AI Safety · Media/Social Harm Map</footer>
+<script>
+const riskData = [
+  {case:'Meta/Rohingya', severity:4, scale:3, probability:2, frequency:3},
+  {case:'Grok/X', severity:3, scale:3, probability:2, frequency:2},
+  {case:'Microsoft Tay', severity:3, scale:2, probability:3, frequency:3}
+];
+const modes = [
+  {name:'Misinformation', count:2}, {name:'Harmful amplification', count:1}, {name:'Political bias', count:1},
+  {name:'Misuse / jailbreak', count:1}, {name:'Harmful content', count:2}, {name:'Public trust loss', count:1}
+];
+function groupedBar(el, data){
+  const w=820,h=300,p={l:62,r:20,t:20,b:56}, max=4;
+  const keys=['severity','scale','probability','frequency'];
+  const colors=['var(--red)','var(--cyan)','var(--orange)','var(--purple)'];
+  const plotW=w-p.l-p.r, plotH=h-p.t-p.b, groupW=plotW/data.length, barW=groupW/(keys.length+1.4);
+  let svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" role="img" aria-label="Risk score chart">`;
+  for(let i=0;i<=4;i++){let y=p.t+plotH-(i/max)*plotH; svg+=`<line x1="${p.l}" y1="${y}" x2="${w-p.r}" y2="${y}" stroke="rgba(255,255,255,.10)"/><text x="${p.l-14}" y="${y+4}" text-anchor="end" fill="#9aa8ca" font-size="12">${i}</text>`}
+  data.forEach((d,gi)=>{let gx=p.l+gi*groupW+18; keys.forEach((k,ki)=>{let val=d[k], bh=(val/max)*plotH, x=gx+ki*barW, y=p.t+plotH-bh; svg+=`<rect x="${x}" y="${y}" width="${barW-4}" height="${bh}" rx="8" fill="${colors[ki]}" opacity=".92"/><text x="${x+(barW-4)/2}" y="${y-6}" text-anchor="middle" class="bar-label">${val}</text>`}); svg+=`<text x="${gx+barW*1.8}" y="${h-22}" text-anchor="middle" fill="#cbd7f5" font-size="12" font-weight="700">${d.case}</text>`});
+  svg+='</svg>'; document.getElementById(el).innerHTML=svg;
+}
+function horizontalBar(el, data){
+  const w=860,h=260,p={l:190,r:44,t:16,b:20}, max=Math.max(...data.map(d=>d.count));
+  const rowH=(h-p.t-p.b)/data.length;
+  let svg=`<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" role="img" aria-label="Failure mode frequency chart">`;
+  data.forEach((d,i)=>{let y=p.t+i*rowH+8, bw=(d.count/max)*(w-p.l-p.r); svg+=`<text x="${p.l-12}" y="${y+20}" text-anchor="end" fill="#cbd7f5" font-size="13" font-weight="700">${d.name}</text><rect x="${p.l}" y="${y}" width="${bw}" height="28" rx="10" fill="var(--cyan)" opacity=".86"/><text x="${p.l+bw+10}" y="${y+19}" fill="#eaf0ff" font-size="13" font-weight="800">${d.count}</text>`});
+  svg+='</svg>'; document.getElementById(el).innerHTML=svg;
+}
+groupedBar('barChart', riskData); horizontalBar('modeChart', modes);
+</script>
+</body>
+</html>
